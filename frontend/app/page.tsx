@@ -8,6 +8,7 @@ import Features from "../components/Features";
 import Analytics from "../components/Analytics";
 import MPDashboard from "../components/MPDashboard";
 import VoiceInput from "../components/VoiceInput";
+import GoogleMap from "../components/GoogleMap"; // Imported the clean map module
 
 export default function Home() {
   const [description, setDescription] = useState("");
@@ -103,13 +104,8 @@ export default function Home() {
       {/* MP Administrative Planning Terminal */}
       <MPDashboard />
 
-      {/* Geospatial Map Segment */}
-      <section className="max-w-6xl mx-auto py-20 px-8">
-        <h2 className="text-4xl font-bold text-center mb-8">🗺 Constituency Map</h2>
-        <div className="bg-gray-100 border-2 border-dashed border-gray-200 h-96 rounded-2xl flex items-center justify-center text-gray-400 font-medium">
-          Google Maps Integration (Next Step)
-        </div>
-      </section>
+      {/* Replaced dashed placeholder section with the clean GoogleMap component */}
+      <GoogleMap />
     </main>
   );
 }

@@ -1,49 +1,63 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function ImageUpload() {
-
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [image, setImage] = useState<string | null>(null);
+  const [fileName, setFileName] = useState("");
 
-  const handleImage = (e: any) => {
+  const openFilePicker = () => {
+    fileInputRef.current?.click();
+  };
 
-    const file = e.target.files[0];
+  const handleImage = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
 
     if (!file) return;
 
+    setFileName(file.name);
     setImage(URL.createObjectURL(file));
-
   };
 
   return (
-
     <div className="mt-6">
 
-      <label className="block text-lg font-semibold mb-3">
-
+      <h3 className="text-lg font-semibold mb-3">
         🖼 Upload Infrastructure Image
-
-      </label>
+      </h3>
 
       <input
+        ref={fileInputRef}
         type="file"
         accept="image/*"
         onChange={handleImage}
+        className="hidden"
       />
 
-      {image && (
+      <button
+        type="button"
+        onClick={openFilePicker}
+        className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl"
+      >
+        📁 Choose Image
+      </button>
 
+      {fileName && (
+        <p className="mt-3 text-green-700 font-medium">
+          ✅ {fileName}
+        </p>
+      )}
+
+      {image && (
+        /* eslint-disable-next-line @next/next/no-img-element */
         <img
           src={image}
-          alt="preview"
-          className="mt-6 rounded-xl shadow-lg max-h-80"
+          alt="Preview"
+          className="mt-4 rounded-xl shadow-lg w-full max-w-md"
         />
-
       )}
 
     </div>
-
   );
-
 }
